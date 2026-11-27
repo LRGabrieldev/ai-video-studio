@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 12" width="1200" height="12" role="presentation">
+  <defs>
+    <linearGradient id="divBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF6B00" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#FF6B00" stop-opacity="0.9"/>
+      <stop offset="65%" stop-color="#38bdf8" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      @keyframes glide {
+        0% { transform: translateX(-340px); }
+        100% { transform: translateX(1240px); }
+      }
+      .beam { animation: glide 4.5s ease-in-out infinite; }
+    </style>
+    <clipPath id="lineClip">
+      <rect x="0" y="5" width="1200" height="2" rx="1"/>
+    </clipPath>
+  </defs>
+  <rect x="0" y="5" width="1200" height="2" rx="1" fill="rgba(148,163,184,0.18)"/>
+  <g clip-path="url(#lineClip)">
+    <rect x="0" y="5" width="320" height="2" fill="url(#divBeam)" class="beam"/>
+  </g>
+</svg>

@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480" role="img" aria-label="Arquitetura do Pipeline de Produção de Vídeo">
+  <defs>
+    <linearGradient id="bgArch" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080c14"/>
+      <stop offset="100%" stop-color="#0e1525"/>
+    </linearGradient>
+    <pattern id="archGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+    </pattern>
+    <clipPath id="archClip">
+      <rect width="1200" height="480" rx="16"/>
+    </clipPath>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+      @keyframes flowDash {
+        from { stroke-dashoffset: 36; }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes pulseNode {
+        0%, 100% { opacity: 0.72; }
+        50% { opacity: 1; }
+      }
+      @keyframes badgeGlow {
+        0%, 100% { stroke-opacity: 0.45; }
+        50% { stroke-opacity: 1; }
+      }
+      .flow-orange { stroke-dasharray: 8 6; animation: flowDash 1.4s linear infinite; }
+      .flow-cyan   { stroke-dasharray: 8 6; animation: flowDash 1.2s linear infinite; }
+      .flow-purple { stroke-dasharray: 8 6; animation: flowDash 1.2s linear infinite; }
+      .flow-green  { stroke-dasharray: 8 6; animation: flowDash 1.3s linear infinite; }
+      .flow-hybrid { stroke-dasharray: 5 5; animation: flowDash 1.8s linear infinite; }
+      .pulse { animation: pulseNode 2.6s ease-in-out infinite; }
+      .hub-glow { animation: badgeGlow 3s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#archClip)">
+    <rect width="1200" height="480" fill="url(#bgArch)"/>
+    <rect width="1200" height="480" fill="url(#archGrid)"/>
+
+    <!-- Header bar -->
+    <text x="32" y="38" class="mono" font-size="12" font-weight="700" fill="#94a3b8" letter-spacing="1.4">ARQUITETURA DO ESTÚDIO · FLUXO COMPLETO</text>
+    <g transform="translate(994, 22)">
+      <rect width="174" height="24" rx="12" fill="rgba(16,185,129,0.12)" stroke="rgba(16,185,129,0.4)" stroke-width="1"/>
+      <circle cx="14" cy="12" r="3.5" fill="#10b981" class="pulse"/>
+      <text x="26" y="16" class="mono" font-size="10.5" font-weight="600" fill="#6ee7b7">PIPELINE ATIVO</text>
+    </g>
+    <line x1="32" y1="54" x2="1168" y2="54" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+
+    <!-- ANIMATED CONNECTORS (drawn behind cards) -->
+    <!-- Inputs -> Hub -->
+    <path d="M 232 166 C 266 166, 266 244, 300 244" fill="none" stroke="#38bdf8" stroke-width="2.2" class="flow-cyan"/>
+    <path d="M 232 344 C 266 344, 266 266, 300 266" fill="none" stroke="#a855f7" stroke-width="2.2" class="flow-purple"/>
+
+    <!-- Hub -> Engine A & Engine B -->
+    <path d="M 498 238 C 530 238, 530 162, 560 162" fill="none" stroke="#38bdf8" stroke-width="2.4" class="flow-cyan"/>
+    <path d="M 498 272 C 530 272, 530 350, 560 350" fill="none" stroke="#a855f7" stroke-width="2.4" class="flow-purple"/>
+
+    <!-- Hybrid bridge between B and A -->
+    <path d="M 730 274 L 730 242" fill="none" stroke="#FF6B00" stroke-width="1.8" class="flow-hybrid"/>
+    <polygon points="725,246 735,246 730,238" fill="#FF6B00"/>
+
+    <!-- Engines -> Master -->
+    <path d="M 894 162 C 928 162, 928 242, 960 242" fill="none" stroke="#10b981" stroke-width="2.4" class="flow-green"/>
+    <path d="M 894 350 C 928 350, 928 268, 960 268" fill="none" stroke="#10b981" stroke-width="2.4" class="flow-green"/>
+
+    <!-- COLUMN 1: INPUTS -->
+    <g transform="translate(32, 102)">
+      <rect width="200" height="128" rx="12" fill="#111827" stroke="rgba(56,189,248,0.38)" stroke-width="1.2"/>
+      <rect x="14" y="14" width="68" height="20" rx="6" fill="rgba(56,189,248,0.16)"/>
+      <text x="23" y="28" class="mono" font-size="10" font-weight="700" fill="#7dd3fc">ENTRADA 1</text>
+      <text x="14" y="58" class="sans" font-size="16" font-weight="700" fill="#f8fafc">Vídeo Gravado</text>
+      <text x="14" y="80" class="sans" font-size="12.5" fill="#94a3b8">MP4 / MOV bruto</text>
+      <text x="14" y="99" class="sans" font-size="12.5" fill="#94a3b8">Reels 9:16 · YouTube 16:9</text>
+      <text x="14" y="116" class="mono" font-size="10" fill="#64748b">raw-media/</text>
+    </g>
+
+    <g transform="translate(32, 280)">
+      <rect width="200" height="128" rx="12" fill="#111827" stroke="rgba(168,85,247,0.38)" stroke-width="1.2"/>
+      <rect x="14" y="14" width="68" height="20" rx="6" fill="rgba(168,85,247,0.16)"/>
+      <text x="23" y="28" class="mono" font-size="10" font-weight="700" fill="#d8b4fe">ENTRADA 2</text>
+      <text x="14" y="58" class="sans" font-size="16" font-weight="700" fill="#f8fafc">Roteiro / Ideia</text>
+      <text x="14" y="80" class="sans" font-size="12.5" fill="#94a3b8">Tema + duração + voz</text>
+      <text x="14" y="99" class="sans" font-size="12.5" fill="#94a3b8">Filme 100% em código</text>
+      <text x="14" y="116" class="mono" font-size="10" fill="#64748b">TREATMENT.md</text>
+    </g>
+
+    <!-- COLUMN 2: STUDIO UI HUB -->
+    <g transform="translate(300, 172)">
+      <rect width="198" height="166" rx="14" fill="#141926" stroke="#FF6B00" stroke-width="1.8" class="hub-glow"/>
+      <rect x="16" y="16" width="110" height="22" rx="11" fill="rgba(255,107,0,0.18)" stroke="rgba(255,107,0,0.45)" stroke-width="1"/>
+      <text x="26" y="30.5" class="mono" font-size="10" font-weight="700" fill="#ff9a52">LOCALHOST:4545</text>
+      <text x="16" y="64" class="sans" font-size="18" font-weight="800" fill="#f8fafc">editar-video</text>
+      <text x="16" y="85" class="sans" font-size="12.5" fill="#cbd5e1">Interface Visual Local</text>
+      <text x="16" y="106" class="sans" font-size="11.5" fill="#94a3b8">Modo · Formato · Layout</text>
+      <text x="16" y="122" class="sans" font-size="11.5" fill="#94a3b8">Estilos · Cor · Imagens</text>
+      <rect x="16" y="134" width="166" height="20" rx="6" fill="rgba(255,255,255,0.06)"/>
+      <text x="99" y="148" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#fbbf24">→ edit-config.json</text>
+    </g>
+
+    <!-- COLUMN 3: ENGINE A (HERK + HYPERFRAMES) -->
+    <g transform="translate(560, 82)">
+      <rect width="334" height="156" rx="14" fill="#101827" stroke="rgba(56,189,248,0.48)" stroke-width="1.4"/>
+      <text x="18" y="28" class="mono" font-size="10.5" font-weight="700" fill="#38bdf8" letter-spacing="0.8">FLUXO A · HERK EDIT KIT + HYPERFRAMES</text>
+      <text x="18" y="48" class="sans" font-size="13" fill="#cbd5e1">Edição inteligente, motion graphics e legendas</text>
+
+      <!-- 3 mini stages -->
+      <rect x="18" y="64" width="90" height="44" rx="8" fill="#0b1220" stroke="rgba(56,189,248,0.28)" stroke-width="1"/>
+      <text x="63" y="83" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#f8fafc">Whisper</text>
+      <text x="63" y="99" text-anchor="middle" class="sans" font-size="9.5" fill="#94a3b8">Word Timing</text>
+
+      <text x="116" y="90" text-anchor="middle" class="mono" font-size="12" fill="#38bdf8">→</text>
+
+      <rect x="124" y="64" width="90" height="44" rx="8" fill="#0b1220" stroke="rgba(56,189,248,0.28)" stroke-width="1"/>
+      <text x="169" y="83" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#f8fafc">Cortes</text>
+      <text x="169" y="99" text-anchor="middle" class="sans" font-size="9.5" fill="#94a3b8">Pausas &amp; Erros</text>
+
+      <text x="222" y="90" text-anchor="middle" class="mono" font-size="12" fill="#38bdf8">→</text>
+
+      <rect x="230" y="64" width="88" height="44" rx="8" fill="#0b1220" stroke="rgba(56,189,248,0.28)" stroke-width="1"/>
+      <text x="274" y="83" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#f8fafc">GSAP</text>
+      <text x="274" y="99" text-anchor="middle" class="sans" font-size="9.5" fill="#94a3b8">HTML + 406 Cards</text>
+
+      <text x="18" y="132" class="mono" font-size="10" fill="#7dd3fc">Puppeteer / Chromium · hyperframes lint &amp; check WCAG</text>
+    </g>
+
+    <!-- Hybrid badge -->
+    <g transform="translate(656, 249)">
+      <rect width="148" height="20" rx="10" fill="#1c1512" stroke="rgba(255,107,0,0.65)" stroke-width="1"/>
+      <text x="74" y="13.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#ff9a52">MODO HÍBRIDO (STYLE.md)</text>
+    </g>
+
+    <!-- COLUMN 3: ENGINE B (LEMO-OPUSCAR) -->
+    <g transform="translate(560, 276)">
+      <rect width="334" height="156" rx="14" fill="#131224" stroke="rgba(168,85,247,0.48)" stroke-width="1.4"/>
+      <text x="18" y="28" class="mono" font-size="10.5" font-weight="700" fill="#c084fc" letter-spacing="0.8">FLUXO B · LEMO-OPUSCAR (99 ESTILOS)</text>
+      <text x="18" y="48" class="sans" font-size="13" fill="#cbd5e1">Filmes autorais 2D/3D sintetizados em código</text>
+
+      <!-- 3 mini stages -->
+      <rect x="18" y="64" width="90" height="44" rx="8" fill="#0d0c1a" stroke="rgba(168,85,247,0.28)" stroke-width="1"/>
+      <text x="63" y="83" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#f8fafc">Three.js</text>
+      <text x="63" y="99" text-anchor="middle" class="sans" font-size="9.5" fill="#94a3b8">WebGL2 / 2D</text>
+
+      <text x="116" y="90" text-anchor="middle" class="mono" font-size="12" fill="#c084fc">→</text>
+
+      <rect x="124" y="64" width="90" height="44" rx="8" fill="#0d0c1a" stroke="rgba(168,85,247,0.28)" stroke-width="1"/>
+      <text x="169" y="83" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#f8fafc">Playwright</text>
+      <text x="169" y="99" text-anchor="middle" class="sans" font-size="9.5" fill="#94a3b8">Workers Paralelos</text>
+
+      <text x="222" y="90" text-anchor="middle" class="mono" font-size="12" fill="#c084fc">→</text>
+
+      <rect x="230" y="64" width="88" height="44" rx="8" fill="#0d0c1a" stroke="rgba(168,85,247,0.28)" stroke-width="1"/>
+      <text x="274" y="83" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#f8fafc">NumPy</text>
+      <text x="274" y="99" text-anchor="middle" class="sans" font-size="9.5" fill="#94a3b8">Foley &amp; Trilha</text>
+
+      <text x="18" y="132" class="mono" font-size="10" fill="#d8b4fe">Kokoro / Edge TTS · readcheck.mjs · Contact Sheets</text>
+    </g>
+
+    <!-- COLUMN 4: FFMPEG MASTER & DELIVERY -->
+    <g transform="translate(960, 162)">
+      <rect width="208" height="186" rx="14" fill="#0d1a19" stroke="rgba(16,185,129,0.55)" stroke-width="1.6"/>
+      <rect x="16" y="16" width="90" height="22" rx="11" fill="rgba(16,185,129,0.16)"/>
+      <text x="27" y="30.5" class="mono" font-size="10" font-weight="700" fill="#6ee7b7">SAÍDA FINAL</text>
+      <text x="16" y="64" class="sans" font-size="18" font-weight="800" fill="#f8fafc">FFmpeg Master</text>
+      <text x="16" y="88" class="sans" font-size="12" fill="#cbd5e1">• Vídeo H.264 (24–60 fps)</text>
+      <text x="16" y="106" class="sans" font-size="12" fill="#cbd5e1">• Áudio AAC 48 kHz Estéreo</text>
+      <text x="16" y="124" class="sans" font-size="12" fill="#cbd5e1">• Loudnorm -14 LUFS</text>
+      <text x="16" y="142" class="sans" font-size="12" fill="#cbd5e1">• Auditoria ffprobe + Frames</text>
+      <rect x="16" y="154" width="176" height="20" rx="6" fill="rgba(16,185,129,0.2)" stroke="rgba(16,185,129,0.5)" stroke-width="0.9"/>
+      <text x="104" y="168" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#a7f3d0">✓ out/video-final.mp4</text>
+    </g>
+
+    <!-- Bottom Caption -->
+    <text x="32" y="458" class="mono" font-size="10.5" fill="#64748b">Qualidade auditada por preflight.mjs · validate-plan.mjs · hyperframes check · readcheck.mjs · ffprobe</text>
+
+    <rect x="0.75" y="0.75" width="1198.5" height="478.5" rx="16" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>
+  </g>
+</svg>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 356" width="1100" height="356" role="img" aria-label="Instalação rápida no terminal — AI Video Studio">
+  <defs>
+    <clipPath id="termClip">
+      <rect width="1100" height="356" rx="14"/>
+    </clipPath>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13.5px; }
+      .prompt { fill: #FF6B00; font-weight: 700; }
+      .cmd { fill: #f1f5f9; }
+      .arg { fill: #7dd3fc; }
+      .ok { fill: #34d399; }
+      .dim { fill: #94a3b8; }
+      .hl { fill: #fbbf24; font-weight: 700; }
+
+      @keyframes reveal2 { 0%, 6% { opacity: 0; } 12%, 94% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes reveal3 { 0%, 14% { opacity: 0; } 20%, 94% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes reveal4 { 0%, 24% { opacity: 0; } 30%, 94% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes reveal5 { 0%, 34% { opacity: 0; } 40%, 94% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes reveal6 { 0%, 44% { opacity: 0; } 50%, 94% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes reveal7 { 0%, 54% { opacity: 0; } 60%, 94% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes blinkCursor { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+      .l1 { opacity: 1; }
+      .l2 { animation: reveal2 9s ease-out infinite; }
+      .l3 { animation: reveal3 9s ease-out infinite; }
+      .l4 { animation: reveal4 9s ease-out infinite; }
+      .l5 { animation: reveal5 9s ease-out infinite; }
+      .l6 { animation: reveal6 9s ease-out infinite; }
+      .l7 { animation: reveal7 9s ease-out infinite; }
+      .cursor { animation: blinkCursor 0.9s step-end infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        .l2, .l3, .l4, .l5, .l6, .l7 { animation: none; opacity: 1; }
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#termClip)">
+    <rect width="1100" height="356" fill="#0a0e17"/>
+    <!-- Title Bar -->
+    <rect width="1100" height="40" fill="#121826"/>
+    <line x1="0" y1="40" x2="1100" y2="40" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+    <circle cx="22" cy="20" r="5.5" fill="#ef4444" opacity="0.88"/>
+    <circle cx="42" cy="20" r="5.5" fill="#f59e0b" opacity="0.88"/>
+    <circle cx="62" cy="20" r="5.5" fill="#10b981" opacity="0.88"/>
+    <text x="550" y="24" text-anchor="middle" class="mono" font-size="12" fill="#94a3b8">terminal — ai-video-studio (quickstart)</text>
+
+    <!-- Line 1: Clone -->
+    <g class="l1">
+      <text x="26" y="76" class="mono"><tspan class="prompt">❯ </tspan><tspan class="cmd">git clone </tspan><tspan class="arg">https://github.com/LRGabrieldev/ai-video-studio.git</tspan><tspan class="cmd"> &amp;&amp; cd ai-video-studio</tspan></text>
+    </g>
+
+    <!-- Line 2: npm ci & setup -->
+    <g class="l2">
+      <text x="26" y="110" class="mono"><tspan class="prompt">❯ </tspan><tspan class="cmd">npm ci &amp;&amp; npm run setup</tspan></text>
+    </g>
+    <g class="l3">
+      <text x="44" y="136" class="mono"><tspan class="ok">✓</tspan><tspan class="dim"> Node v22+ · FFmpeg 7+ · HyperFrames 0.7.109 · GSAP 3.14.2 · Playwright · .env pronto</tspan></text>
+    </g>
+
+    <!-- Line 3: Lemo-Opuscar deps -->
+    <g class="l4">
+      <text x="26" y="176" class="mono"><tspan class="prompt">❯ </tspan><tspan class="cmd">sh .agents/skills/lemo-opuscar/scripts/setup.sh </tspan><tspan class="arg">deps voice</tspan></text>
+    </g>
+    <g class="l5">
+      <text x="44" y="202" class="mono"><tspan class="ok">✓</tspan><tspan class="dim"> Lemo-Opuscar (99 estilos) · Three.js · NumPy/SciPy · faster-whisper · Kokoro ONNX</tspan></text>
+    </g>
+
+    <!-- Line 4: Launch Studio UI -->
+    <g class="l6">
+      <text x="26" y="242" class="mono"><tspan class="prompt">❯ </tspan><tspan class="cmd">node .agents/skills/editar-video/ui-server.js</tspan></text>
+    </g>
+    <g class="l7">
+      <text x="44" y="272" class="mono"><tspan class="hl">⚡ Estúdio de Vídeo aberto em </tspan><tspan class="arg">http://localhost:4545</tspan></text>
+      <text x="44" y="298" class="mono"><tspan class="ok">✓</tspan><tspan class="dim"> Escolha o modo (Herk Edit Kit ou Lemo-Opuscar), formato (9:16 / 16:9) e estilo visual!</tspan></text>
+      <text x="26" y="330" class="mono"><tspan class="prompt">❯ </tspan></text>
+      <rect x="44" y="317" width="9" height="17" rx="1.5" fill="#FF6B00" class="cursor"/>
+    </g>
+
+    <rect x="0.75" y="0.75" width="1098.5" height="354.5" rx="14" fill="none" stroke="rgba(255,255,255,0.11)" stroke-width="1.5"/>
+  </g>
+</svg>
