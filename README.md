@@ -102,9 +102,23 @@ A skill `editar-video` abre um painel web local (`http://localhost:4545`) onde v
 
 Siga os passos abaixo na ordem para montar um ambiente idêntico ao meu, instalando as ferramentas de sistema e as dependências de cada repositório.
 
+> ### Importante: mesmo baixando direto do GitHub (ZIP ou `git clone`), você ainda precisa instalar dependências!
+>
+> O GitHub guarda apenas o **código-fonte, skills, templates e scripts** (~8 MB) — pastas pesadas como `node_modules/`, ambientes Python `.venv/`, binários do navegador e modelos de IA **não vêm no download**. Veja o resumo do que já vem pronto e do que precisa ser baixado na sua máquina:
+>
+> | Item | Já vem no ZIP / Clone? | O que você precisa fazer |
+> | --- | :---: | --- |
+> | Skills, scripts, UI `editar-video`, 406 cards e templates | ✅ Sim | Nada — já estão prontos na pasta extraída. |
+> | **Node.js 22+**, **FFmpeg 7+** (`ffmpeg`/`ffprobe`) e **Chrome** | ❌ Não | Instalar no sistema (**Passo 1**). Obrigatórios para rodar qualquer vídeo. |
+> | **Pacotes Node** (`HyperFrames`, `GSAP`, `Playwright`, `Puppeteer`) | ❌ Não | Rodar `npm ci` dentro da pasta extraída (**Passo 2**). Obrigatório mesmo baixando o ZIP. |
+> | **Python 3.11–3.13** + **`faster-whisper`** *(transcrição local PT-BR)* | ❌ Não | Instalar apenas se quiser transcrever grátis na sua máquina (o modelo Whisper ~500 MB baixa sozinho no 1º uso). |
+> | **Lemo-Opuscar** *(99 estilos em código + Three.js + NumPy/SciPy + Kokoro)* | ❌ Não | Instalar apenas se quiser criar filmes 100% em código (**Passo 3**, via script automático ou ZIP à parte). |
+> | **Git** *(+ Git Bash no Windows)* | ❌ Não | **Opcional** para editar vídeos gravados (funciona 100% pelo ZIP). Recomendado para o `setup.sh`/`mux.sh` do Lemo-Opuscar. |
+
 ### Passo 1 — Instalar Pré-requisitos de Sistema
 
-Você precisa de: **Node.js 22+**, **Git** (com Git Bash no Windows), **FFmpeg 7+** (com `ffprobe`), **Python 3.11–3.13** (ou **uv**) e **Google Chrome / Chromium**.
+- **Mínimo para editar vídeos gravados (baixando o ZIP, sem Git):** **Node.js 22+**, **FFmpeg 7+** (com `ffprobe`) e **Google Chrome / Chromium**.
+- **Completo (incluindo transcrição local `faster-whisper` e filmes 100% em código `Lemo-Opuscar`):** adicione **Python 3.11–3.13** (ou **uv**) e **Git** (no Windows, o Git traz o **Git Bash**, necessário para os scripts `.sh` do Lemo-Opuscar).
 
 <details open>
 <summary><strong>Windows (PowerShell com winget)</strong></summary>
@@ -158,40 +172,55 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 
 ---
 
-### Passo 2 — Clonar este Repositório e Instalar Herk Edit Kit + HyperFrames
+### Passo 2 — Baixar este Repositório (ZIP ou Git) e Instalar Herk Edit Kit + HyperFrames
 
-Este passo instala as dependências Node fixadas no `package-lock.json` (**HyperFrames `0.7.109`**, **GSAP `3.14.2`** e **Playwright**), cria o `.env` local e valida o renderizador:
+Você pode obter o projeto de **duas formas** — ambas exigem rodar `npm ci` depois para baixar **HyperFrames `0.7.109`**, **GSAP `3.14.2`** e **Playwright**:
+
+#### Opção A — Via Git *(recomendado para facilitar atualizações)*
 
 ```bash
-# 1. Clone o repositório
 git clone https://github.com/LRGabrieldev/ai-video-studio.git
 cd ai-video-studio
+```
 
-# 2. Instale exatamente as versões testadas de HyperFrames, GSAP e Playwright
+#### Opção B — Baixando o ZIP direto do GitHub *(sem precisar instalar Git)*
+
+1. Acesse https://github.com/LRGabrieldev/ai-video-studio, clique no botão verde **Code** → **Download ZIP** *(ou baixe direto por [este link](https://github.com/LRGabrieldev/ai-video-studio/archive/refs/heads/main.zip))*.
+2. Extraia o arquivo `ai-video-studio-main.zip` em uma pasta simples, **sem espaços nem acentos** no caminho *(ex.: `C:\projetos\ai-video-studio` no Windows ou `~/projetos/ai-video-studio` no macOS/Linux)*.
+3. Abra o terminal (**PowerShell** no Windows ou **Terminal** no macOS/Linux) dentro da pasta extraída:
+
+```bash
+cd ai-video-studio-main
+```
+
+#### Depois de clonar OU extrair o ZIP, instale as dependências Node *(obrigatório)*:
+
+```bash
+# 1. Instala exatamente as versões testadas de HyperFrames, GSAP e Playwright (cria node_modules/)
 npm ci
 
-# 3. Cheque Node 22+, FFmpeg, ffprobe e gere o arquivo .env (vazio) a partir de .env.example
+# 2. Valida Node 22+, FFmpeg, ffprobe e gera o arquivo .env (vazio) a partir de .env.example
 npm run setup
 
-# 4. Diagnostique o navegador/Chrome usado pelo HyperFrames
+# 3. Diagnostica o navegador/Chrome usado pelo HyperFrames
 npx hyperframes doctor
 
-# 5. (Opcional) Instale o binário Chromium do Playwright caso use website-to-hyperframes
+# 4. (Opcional) Instala o binário Chromium do Playwright caso use website-to-hyperframes
 npx playwright install chromium
 
-# 6. Valide a suíte de testes de corte e short-form
+# 5. Valida a suíte de testes de corte e short-form
 npm test
 ```
 
+> **Pronto para editar vídeos gravados!** Mesmo tendo baixado apenas o ZIP (sem Git e sem o Passo 3), após `npm ci` você já pode abrir a interface visual com `npm run studio`, rodar `npm run demo` ou editar seus vídeos gravados com HyperFrames + GSAP.
+>
 > **Teste rápido sem gravação nem chave de API:** rode `npm run demo`, entre em `video-projects/demo` e execute `npx hyperframes preview` ou `npx hyperframes render --quality draft --output renders/demo.mp4`.
 
 ---
 
-### Passo 3 — Instalar o Repositório Lemo-Opuscar (99 Estilos em Código + Python)
+### Passo 3 — Instalar o Repositório Lemo-Opuscar *(opcional — somente para os 99 Estilos em Código)*
 
-O Lemo-Opuscar vive em um clone gerenciado fora do workspace (`~/lemo-opuscar`, usando `git sparse-checkout` para baixar apenas os guias, ferramentas `core/` e os 99 `STYLE.md`, sem pesar com vídeos de demo).
-
-O script [setup.sh](.agents/skills/lemo-opuscar/scripts/setup.sh) baixa/atualiza o repositório e instala **3 camadas (tiers)** de dependências sob demanda:
+O Lemo-Opuscar fica fora desta pasta (em `~/lemo-opuscar`) porque possui seus próprios scripts de renderização, dependências 3D e ambiente Python isolado (`.venv`). Ele é dividido em **3 camadas (tiers)** de dependências:
 
 | Tier | O que instala | Quando usar |
 | --- | --- | --- |
@@ -199,7 +228,7 @@ O script [setup.sh](.agents/skills/lemo-opuscar/scripts/setup.sh) baixa/atualiza
 | **`voice`** *(altamente recomendado)* | **Python (`.venv`):** `kokoro-onnx` (+ pesos `kokoro-v1.0.onnx` e `voices-v1.0.bin`), `edge-tts`, `faster-whisper`, `av<19` | Transcrição local (`faster-whisper`) em PT-BR/EN e narração TTS local/online. |
 | **`music`** *(opcional)* | **Python (`.venv`):** `numba` | Síntese física de instrumentos dedilhados (`core/audio/pluck.py`). |
 
-#### Comandos de instalação do Lemo-Opuscar
+#### Opção A — Instalação automática via `setup.sh` *(usa Git + sparse-checkout — mais leve e rápida)*
 
 **No macOS / Linux / Git Bash:**
 ```bash
@@ -213,7 +242,7 @@ sh .agents/skills/lemo-opuscar/scripts/setup.sh deps voice
 sh .agents/skills/lemo-opuscar/scripts/setup.sh deps voice music
 ```
 
-**No Windows (PowerShell):**
+**No Windows (PowerShell, usando o Git Bash incluído no Git):**
 ```powershell
 # 1. Clona (ou atualiza) ~/lemo-opuscar
 & "C:\Program Files\Git\bin\sh.exe" .agents/skills/lemo-opuscar/scripts/setup.sh
@@ -222,7 +251,36 @@ sh .agents/skills/lemo-opuscar/scripts/setup.sh deps voice music
 & "C:\Program Files\Git\bin\sh.exe" .agents/skills/lemo-opuscar/scripts/setup.sh deps voice
 ```
 
-> **Dica:** Para consultar o código de referência de um estilo específico após escrever seu `TREATMENT.md`, baixe somente aquele demo sob demanda com:
+#### Opção B — Instalação manual do Lemo-Opuscar via ZIP *(sem usar Git)*
+
+Se você não quiser usar `git` nem para o Lemo-Opuscar:
+
+1. Baixe o ZIP de https://github.com/lemomo-ai/lemo-opuscar/archive/refs/heads/main.zip.
+2. Extraia e **renomeie** a pasta extraída (`lemo-opuscar-main`) para `lemo-opuscar` dentro da sua pasta pessoal (`~/lemo-opuscar` no macOS/Linux ou `%USERPROFILE%\lemo-opuscar` no Windows).
+3. Dentro da pasta `lemo-opuscar`, instale as dependências Node, o Chromium headless e o ambiente Python:
+
+```bash
+cd ~/lemo-opuscar   # Windows PowerShell: cd "$env:USERPROFILE\lemo-opuscar"
+
+# 1. Dependências Node (Three.js + Playwright Core) e Chromium headless
+npm install
+node node_modules/playwright-core/cli.js install chromium-headless-shell
+
+# 2. Ambiente Python 3.11–3.13 + pacotes core e voice
+python -m venv .venv
+
+# Ative o .venv e instale os pacotes (macOS/Linux):
+.venv/bin/pip install -r requirements.txt -r requirements-voice.txt
+
+# No Windows (PowerShell), use:
+# .venv\Scripts\pip.exe install -r requirements.txt -r requirements-voice.txt
+```
+
+> **Notas para quem instala o Lemo-Opuscar via ZIP:**
+> - Os modelos de voz offline do **Kokoro** (`kokoro-v1.0.onnx` e `voices-v1.0.bin`) são baixados por `sh tools/fetch.sh voice` (se você usar narração própria ou `edge-tts`, não precisa deles).
+> - Os scripts de masterização final (`core/render/mux.sh`) e `build.sh` são shell scripts POSIX; no Windows, ter o **Git Bash** (ou **WSL**) instalado facilita executá-los, embora o agente também consiga chamar o `ffmpeg` diretamente pelo PowerShell.
+
+> **Dica:** Para consultar o código de referência de um estilo específico após escrever seu `TREATMENT.md` (na instalação via Git), baixe somente aquele demo sob demanda com:
 > `sh .agents/skills/lemo-opuscar/scripts/setup.sh demo blueprint`
 > Você também pode salvar seus próprios estilos customizados em `~/lemo-my-styles/<slug>/` — eles aparecem automaticamente na interface visual!
 
@@ -235,7 +293,7 @@ Se você instalou o tier `voice` do Passo 3, o **`faster-whisper`** já está pr
 Exemplo de como transcrever um vídeo localmente para o formato aceito pelos scripts de corte (`cut-silences.mjs` e `cut-mistakes`):
 
 ```python
-import json, subprocess
+import json
 from faster_whisper import WhisperModel
 
 video = "video-projects/meu-video/assets/raw.mp4"
